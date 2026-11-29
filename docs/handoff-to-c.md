@@ -1,5 +1,20 @@
 # Family Planner 1.18-beta — Handoff to C
 
+## Kid Home and chore-done moment — 2026-11-29 (branch feat/kid-home, NOT published)
+
+- A selected child (`kidViewer()`) gets `#kidHome`: portrait, balance, goal, Earn money / Rescue
+  stuff, today's to-dos and next dates. The full planner stays under "More". Dad and All are unchanged.
+- Chores: a sent job flips to "Sent to ..." with Undo; one waiting request per person, job and day.
+  Undo ignores taps for 700 ms after sending so a double-tap cannot cancel the request.
+- Decline takes an optional reason. It is stored as a $0 approved `adjustment` row with `declined`,
+  never a new status: older copies coerce unknown statuses to "approved" and would PAY the job.
+- Approval/decline news shows once on the device that saw the request waiting
+  (`home.kidWatch.v1`, device-local, not synced), so loading old history never celebrates.
+- `.parent-only` controls are hidden for a child and Send money is limited to their own account.
+  This is presentation, not security: anyone can still switch person.
+- Checked on localhost with sample data, signed out. Not checked: signed-in sync between two phones.
+- `s2g/mm` is a separate copy and does not have this yet.
+
 ## Bank "Send money" and "Pay back" — 2026-09-12 (implemented, isolated-test verified, NOT published)
 
 Source request: `Resources\FamOS-local-verification-2026-09-11\CLAUDE-BANK-TRANSFERS.md`, plus a

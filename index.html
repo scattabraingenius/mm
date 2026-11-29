@@ -1323,6 +1323,81 @@
   .ui-illustration { display:inline-block; position:relative; overflow:hidden; width:36px; height:36px; border-radius:8px; vertical-align:middle; }
   .ui-illustration img { position:absolute; width:300%; height:300%; max-width:none; left:calc(var(--tile-x) * -100%); top:calc(var(--tile-y) * -100%); }
   .home-shortcuts .ui-illustration { width:44px; height:44px; }
+
+  /* ---------------- kid Home + chore-done moment ----------------
+     body.kid-view is set while a child account is the selected person. It is a presentation rule
+     (kids see kid things), never access control: anyone can still change the selected person. */
+  .kh { --who:var(--signal); display:grid; gap:14px; margin-bottom:18px; }
+  .kh-hero { position:relative; overflow:hidden; display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 16px; align-items:center;
+             padding:18px; border-radius:22px; border:1px solid color-mix(in srgb, var(--who) 50%, var(--line));
+             background:radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--who) 38%, var(--card)) 0%, var(--card) 70%); box-shadow:var(--shadow); }
+  .kh-hero .kh-avatar { width:104px; height:104px; font-size:42px; box-shadow:0 0 0 3px var(--who), 0 0 26px color-mix(in srgb, var(--who) 55%, transparent); }
+  .kh-hi { margin:0; font-size:26px; line-height:1.1; letter-spacing:-.03em; overflow-wrap:anywhere; }
+  .kh-sub { margin:5px 0 0; font-size:14px; color:var(--muted); }
+  .kh-switch { justify-self:start; margin-top:8px; min-height:36px; padding:6px 12px; border-radius:99px; border:1px solid var(--line); background:color-mix(in srgb, var(--paper) 55%, transparent); color:var(--muted); font:inherit; font-size:12.5px; cursor:pointer; }
+  .kh-money { display:block; width:100%; text-align:left; padding:16px 18px; border-radius:20px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; cursor:pointer; box-shadow:var(--shadow); }
+  .kh-money-top { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .kh-label { display:block; font-size:13px; color:var(--muted); }
+  .kh-amt { display:block; font-size:40px; font-weight:800; letter-spacing:-.04em; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .kh-pill { border-radius:99px; padding:6px 11px; font-size:13px; font-weight:700; color:var(--star); background:color-mix(in srgb, var(--star) 15%, transparent); }
+  .kh-goal { margin-top:13px; font-size:14px; }
+  .kh-goal .bar { width:100%; height:14px; margin:7px 0 6px; }
+  .kh-goal .bar > span { background:linear-gradient(90deg, var(--who), #23B877); }
+  .kh-goal-row { display:flex; justify-content:space-between; gap:10px; }
+  .kh-goal-note { color:var(--muted); font-size:13px; }
+  .kh-go { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kh-go button { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:128px; padding:14px; border-radius:20px; text-align:left; cursor:pointer; font:inherit; color:var(--ink);
+                  border:1px solid color-mix(in srgb, var(--who) 55%, var(--line)); background:linear-gradient(150deg, color-mix(in srgb, var(--who) 26%, var(--card)), var(--card)); box-shadow:var(--shadow); transition:transform .12s ease; }
+  .kh-go button:active, .kh-money:active { transform:scale(.97); }
+  .kh-go .ui-illustration { width:54px; height:54px; border-radius:12px; }
+  .kh-go b { font-size:18px; letter-spacing:-.02em; }
+  .kh-go small { font-size:13px; color:var(--muted); }
+  .kh-card { padding:16px; border-radius:20px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); }
+  .kh-card h3 { margin:0 0 10px; font-size:17px; letter-spacing:-.02em; display:flex; justify-content:space-between; gap:10px; }
+  .kh-card h3 span { font-size:13px; font-weight:600; color:var(--muted); letter-spacing:0; }
+  .kh-todo { display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:9px 12px; margin-top:8px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); font:inherit; font-size:16px; text-align:left; cursor:pointer; }
+  .kh-tick { flex:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--who); display:grid; place-items:center; font-size:16px; font-weight:800; color:transparent; }
+  .kh-todo[aria-pressed="true"] { opacity:.72; }
+  .kh-todo[aria-pressed="true"] .kh-tick { background:var(--who); color:#160B12; }
+  .kh-todo[aria-pressed="true"] .kh-what { text-decoration:line-through; }
+  .kh-what { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .kh-when { flex:none; font-size:13px; color:var(--muted); }
+  .kh-when.late { color:var(--star); font-weight:700; }
+  .kh-clear { margin:0; padding:8px 0; font-size:16px; color:var(--muted); }
+  .kh-next { display:flex; justify-content:space-between; gap:12px; padding:9px 0; font-size:15px; border-top:1px solid var(--line); }
+  .kh-next:first-of-type { border-top:0; }
+  .kh-next b { font-weight:600; min-width:0; overflow-wrap:anywhere; }
+  .kh-next span { flex:none; color:var(--muted); }
+  .kh-more { justify-self:center; min-height:44px; padding:8px 18px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--muted); font:inherit; font-size:14px; cursor:pointer; }
+  .kh button:focus-visible, .kj-undo:focus-visible, .ky button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+
+  body.kid-view:not(.kid-more) #homeWrap > :not(#kidHome):not(#familyWelcome) { display:none !important; }
+  body.kid-view .parent-only, body.kid-view #peopleEditor { display:none !important; }
+
+  .fn-job.is-sent { border-color:var(--star); background:color-mix(in srgb, var(--star) 12%, var(--surface-2)); cursor:default; }
+  .fn-job.is-again { border-color:var(--signal); }
+  .fn-job .fj-state { font-size:13px; font-weight:700; color:var(--star); }
+  .fn-job .fj-state.paid { color:#23B877; }
+  .fn-job .fj-state.again { color:var(--signal-dim); font-weight:600; overflow-wrap:anywhere; }
+  .kj-undo { align-self:flex-start; min-height:40px; margin-top:4px; padding:6px 14px; border-radius:99px; border:1px solid var(--star); background:transparent; color:var(--ink); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+  @keyframes kj-flip { from { transform:perspective(500px) rotateY(80deg); } to { transform:none; } }
+  .fn-job.just-sent { animation:kj-flip .32s ease-out; }
+
+  .ky { position:relative; overflow:hidden; text-align:center; padding:8px 4px 4px; }
+  .ky .hg-avatar { width:92px; height:92px; font-size:36px; margin:4px auto 12px; box-shadow:0 0 0 3px var(--who); }
+  .ky h2 { font-size:24px; letter-spacing:-.03em; }
+  .ky-amt { margin:8px 0 2px; font-size:52px; font-weight:800; letter-spacing:-.04em; color:#23B877; font-variant-numeric:tabular-nums; }
+  .ky-list { list-style:none; margin:10px 0; padding:0; font-size:15px; color:var(--muted); }
+  .ky-list li { padding:3px 0; overflow-wrap:anywhere; }
+  .ky-bal { font-size:16px; }
+  .ky-bal b { font-variant-numeric:tabular-nums; }
+  .ky-back { margin-top:14px; padding:12px; border-radius:14px; background:var(--surface-2); text-align:left; font-size:15px; }
+  .ky-back p { margin:6px 0 0; overflow-wrap:anywhere; }
+  .ky .btn.add { width:100%; min-height:50px; margin-top:16px; font-size:16px; }
+  .ky-bit { position:absolute; left:50%; top:60px; width:9px; height:9px; border-radius:2px; pointer-events:none; animation:hg-burst 1s ease-out forwards; }
+  .dec-quick { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  @media (prefers-reduced-motion: reduce){ .fn-job.just-sent, .ky-bit { animation:none !important; } .ky-bit { display:none; } .kh-go button { transition:none; } }
+  @media (max-width:370px){ .kh-hero .kh-avatar { width:80px; height:80px; } .kh-hi { font-size:22px; } .kh-amt { font-size:34px; } }
 </style>
 </head>
 <body>
@@ -1373,6 +1448,7 @@
     <p class="hg-sub" id="familyChooseHint">Choose your name to open your Home. We will remember it on this browser.</p>
     <div class="family-choices" id="whoPick"></div>
   </section>
+  <section class="kh" id="kidHome" aria-label="Your Home" hidden></section>
   <nav class="home-shortcuts" id="homeShortcuts" aria-label="Home shortcuts">
     <button onclick="showPage('ehah')"><span><span class="ui-illustration" style="--tile-x:2;--tile-y:1"><img src="./icons/nav/neon-atlas.png" alt=""></span></span><b>EHAH</b><small>Everything Has a Home</small></button>
     <button onclick="showPage('funds')"><span><span class="ui-illustration" style="--tile-x:1;--tile-y:2"><img src="./icons/nav/neon-atlas.png" alt=""></span></span><b>Chores</b><small>Pick a job. Earn money.</small></button>
@@ -1496,12 +1572,12 @@
   <section class="tools" aria-labelledby="homeToolsTitle">
     <div class="eyebrow tools-title" id="homeToolsTitle">Settings &amp; tools</div>
     <div class="tools-row"><button id="familyChange" class="btn sm" onclick="familyChoosing=true;renderPeopleBar();document.getElementById('familyWelcome').scrollIntoView({block:'start'})">Change person</button>
-      <button class="btn sm" onclick="togglePeopleEditor()">Edit family</button>
+      <button class="btn sm parent-only" onclick="togglePeopleEditor()">Edit family</button>
       <button class="btn sm" onclick="const u=new URL(location.href);u.searchParams.set('refresh',Date.now());location.replace(u.href)">Update app</button>
       <button class="btn sm" id="soundToggle">Sound: On</button>
       <button class="btn sm" id="printBtn">🖨 Print</button>
-      <button class="btn sm" id="exportBtn">Export</button>
-      <button class="btn sm" id="importBtn">Import</button>
+      <button class="btn sm parent-only" id="exportBtn">Export</button>
+      <button class="btn sm parent-only" id="importBtn">Import</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
   </section>
@@ -1520,7 +1596,7 @@
   <header class="pagehead">
     <h1 class="pagehead-title"><span aria-hidden="true"><span class="ui-illustration" style="--tile-x:1;--tile-y:2"><img src="./icons/nav/neon-atlas.png" alt=""></span></span> Chores<span class="pagehead-scope" id="fnScope"></span></h1>
     <div class="pagehead-actions">
-      <button class="btn sm" id="fnJobsBtn">Edit jobs</button>
+      <button class="btn sm parent-only" id="fnJobsBtn">Edit jobs</button>
     </div>
   </header>
 
@@ -1533,7 +1609,7 @@
 
 
   <section class="fn-section">
-    <div class="fn-section-head"><span class="fn-section-title">Waiting for a parent</span><span class="shop-count" id="fnRequestCount"></span></div>
+    <div class="fn-section-head"><span class="fn-section-title" id="fnRequestTitle">Waiting for a parent</span><span class="shop-count" id="fnRequestCount"></span></div>
     <div id="fnRequestQueue"></div>
   </section>
 
@@ -1552,11 +1628,11 @@
     <h1 class="pagehead-title"><span aria-hidden="true"><span class="ui-illustration" style="--tile-x:2;--tile-y:2"><img src="./icons/nav/neon-atlas.png" alt=""></span></span> Bank<span class="pagehead-scope" id="bkScope"></span></h1>
     <div class="pagehead-actions">
       <button class="btn add" id="fnSendMoneyBtn">Send money</button>
-      <button class="btn add" id="fnNewEntryBtn">+ Record money</button>
-      <button class="btn sm" id="fnSettingsBtn">Account settings</button>
+      <button class="btn add parent-only" id="fnNewEntryBtn">+ Record money</button>
+      <button class="btn sm parent-only" id="fnSettingsBtn">Account settings</button>
     </div>
   </header>
-  <p class="bk-tagline">Everyone's own account. Pay in, record what they bought, and the balance always shows what is left.</p>
+  <p class="bk-tagline parent-only">Everyone's own account. Pay in, record what they bought, and the balance always shows what is left.</p>
 
   <div class="fn-grid" id="fnAccounts"></div>
   <div class="fn-stat-grid" id="fnStatGrid"></div>
@@ -2758,6 +2834,9 @@ function migrateFundEntry(raw){
   if(!FUND_KINDS[e.kind]) e.kind="adjustment";
   e.amount=finiteInt(e.amount,0);
   e.note=String(e.note||"").slice(0,140);
+  /* A declined job is a $0 approved adjustment carrying `declined`. It is NOT a new status: an app
+     copy that predates it coerces any unknown status to "approved", which would PAY the job. */
+  if(e.declined){ e.declined=true; e.kind="adjustment"; e.status="approved"; e.amount=0; e.declineNote=String(e.declineNote||"").slice(0,120); e.jobLabel=String(e.jobLabel||"").slice(0,60); e.declinedAmount=nonNegativeInt(e.declinedAmount,0); }
   e.jobId=String(e.jobId||""); e.linkId=String(e.linkId||""); e.periodKey=String(e.periodKey||"");
   /* Bank transfer / repayment fields. counterpartyId is only meaningful alongside a transfer kind;
      an untrusted or legacy import gets it blanked out rather than trusted, since debt is derived by
@@ -2855,17 +2934,35 @@ function requestJobPayout(personId, jobId){
   const job=fundsSettings.jobs.find(j=>j.id===jobId);
   if(!job||!job.active) return {ok:false,error:"That job is not available."};
   if(!fundsAccounts().some(p=>p.id===personId)) return {ok:false,error:"Pick whose job this is first."};
-  addFundEntry({personId,date:todayStr(),kind:"job",amount:job.amountCents,jobId:job.id,
+  /* One waiting request per person, job and day. A second laundry load the same day is fine once
+     the first has been answered, and yesterday's unanswered request never blocks today's work. */
+  if(pendingJobToday(personId,job.id)) return {ok:false,error:"You already sent this one. It is waiting for a parent."};
+  const entry=addFundEntry({personId,date:todayStr(),kind:"job",amount:job.amountCents,jobId:job.id,
                 note:`${job.emoji} ${job.name}`,status:"pending"});
-  saveFunds(); return {ok:true};
+  saveFunds(); return {ok:true,id:entry.id};
+}
+function pendingJobToday(personId, jobId){
+  const today=todayStr();
+  return fundsLedger.find(e=>e.personId===personId&&e.kind==="job"&&e.jobId===jobId&&e.status==="pending"&&e.date===today)||null;
+}
+/* A child taking back their own request before anyone answered it. */
+function withdrawJobRequest(id, personId){
+  const e=fundEntry(id); if(!e||e.kind!=="job"||e.status!=="pending"||e.personId!==personId) return false;
+  fundsLedger=fundsLedger.filter(x=>x.id!==id); saveFunds(); return true;
 }
 function approveFundRequest(id){
   const e=fundEntry(id); if(!e||e.status!=="pending") return false;
   e.status="approved"; e.updated=Date.now(); saveFunds(); return true;
 }
-function declineFundRequest(id){
+/* Kept as a $0 row (see migrateFundEntry) so the child is told, instead of the request vanishing. */
+function declineFundRequest(id, reason){
   const e=fundEntry(id); if(!e||e.status!=="pending") return false;
-  fundsLedger=fundsLedger.filter(x=>x.id!==id); saveFunds(); return true;
+  const label=e.note||fundKindLabel(e.kind);
+  e.declined=true; e.declinedAmount=Math.abs(finiteInt(e.amount,0)); e.jobLabel=label.slice(0,60);
+  e.declineNote=String(reason||"").trim().slice(0,120);
+  e.kind="adjustment"; e.status="approved"; e.amount=0;
+  e.note=`Not yet: ${label}`.slice(0,140); e.updated=Date.now();
+  saveFunds(); return true;
 }
 /* Undo. Linked clothing rows are refused here on purpose: deleting one half would leave the
    Clothing page disagreeing with the bank, and there is no honest way to guess which side is right. */
@@ -3999,6 +4096,7 @@ function currentView(){
 function render(){
   normalizeLater();
   renderPeopleBar();
+  renderKidHome();
 
   renderGoals();
   renderNotes();
@@ -4043,6 +4141,7 @@ function render(){
   if(currentPage==="funds") renderFundsPage();
   if(currentPage==="bank") renderBankPage();
   if(currentPage==="ehah") renderHomeGame();
+  kidCheckNews();
 }
 
 function renderProgress(){
@@ -4083,7 +4182,7 @@ function chooseFamilyPerson(id){
   homeGamePlayerId=activePerson==="all"?"":activePerson;
   homeGameStep="category"; homeGamePickedCategory=""; homeGameMessage="";
   familyChoosing=false;
-  saveActiveProfile();
+  saveActiveProfile(); kidMoreOpen=false; kidDoneNow.clear(); try{ window.scrollTo(0,0); }catch(e){}
   calState.person=activePerson; saveCalPrefs();
   for(const id of ["fnPersonFilter","clPersonFilter"]){const el=document.getElementById(id);if(el)el.value="all";}
   render();
@@ -4093,7 +4192,7 @@ function renderPeopleBar(){
   homeGamePlayerId=activePerson==="all"?"":activePerson;
   const pick=document.getElementById("whoPick");
   document.getElementById("familyWelcome").hidden=!familyChoosing;
-  document.getElementById("homeShortcuts").hidden=!familyChoosing;
+  document.getElementById("homeShortcuts").hidden=!familyChoosing||!!kidViewer();
   pick.hidden=!familyChoosing;
   document.getElementById("familyChooseHint").hidden=!familyChoosing;
   document.getElementById("familyChange").hidden=familyChoosing;
@@ -4754,6 +4853,144 @@ function renderGoalRow(g){
   wireInlineGoalText(row.querySelector("#gr-text"), g.id);
   row.querySelector(".goal-del").addEventListener("click",()=>{ if(confirm("Remove this goal?")){ goals=goals.filter(x=>x.id!==g.id); saveGoals(); renderGoals(); } });
   return row;
+}
+/* =====================================================================
+   KID HOME + THE CHORE-DONE MOMENT
+   What a child sees: who they are, their money, two things to do, and today. The full planner is
+   still one tap away under "More", so nothing becomes unreachable.
+   ===================================================================== */
+const K_KID_WATCH="home.kidWatch.v1";
+let kidMoreOpen=false, kidJustSentId="", kidSentAt=0;
+const kidDoneNow=new Set();   // ticked this session: stays on screen, crossed out, so it can be undone
+function kidViewer(){
+  if(activePerson==="all") return null;
+  const p=people.find(x=>x.id===activePerson);
+  return p && isFundsParticipant(p) ? p : null;
+}
+function parentName(){ const adults=people.filter(p=>homeGameIsParent(p.id)); return adults.length===1?adults[0].name:"a parent"; }
+function kidGoalHtml(p, bal){
+  const cfg=fundsPersonSettings(p.id);
+  if(cfg.goalCents<=0) return `<span class="kh-goal kh-goal-note" style="display:block">Saving for something? Ask ${esc(parentName())} to add your goal.</span>`;
+  const pct=Math.max(0,Math.min(100,bal/cfg.goalCents*100)), short=Math.max(0,cfg.goalCents-bal);
+  return `<span class="kh-goal" style="display:block"><span class="kh-goal-row"><b>${esc(cfg.goalLabel||"My goal")}</b><span>${money(cfg.goalCents)}</span></span>
+    <span class="bar" style="display:block"><span style="width:${pct}%"></span></span>
+    <span class="kh-goal-note">${short>0?`${money(short)} to go`:"You made it! 🎉"}</span></span>`;
+}
+function kidTodos(){
+  const list=tasks.filter(t=>personVisible(t)&&((isActive(t)&&(isToday(t)||isOverdue(t)))||(isDone(t)&&kidDoneNow.has(t.id))))
+    .map(t=>({kind:"task",id:t.id,text:t.task||"(untitled)",done:isDone(t),late:isOverdue(t),time:t.time||"",
+              when:isOverdue(t)?`from ${fmtDate(t.due)}`:(t.time?fmt12(t.time):"")}));
+  list.sort((a,b)=>(a.time||"99").localeCompare(b.time||"99"));
+  return list.concat(visibleGoals().map(g=>({kind:"goal",id:g.id,text:g.text,done:!!g.done,late:false,when:"goal"})));
+}
+function toggleKidTodo(kind,id){
+  let done=false;
+  if(kind==="task"){
+    const t=tasks.find(x=>x.id===id); if(!t) return;
+    done=!isDone(t); t.status=done?"done":"todo"; t.showOn=""; if(done) kidDoneNow.add(id); saveTasks();
+  } else {
+    const g=goals.find(x=>x.id===id); if(!g) return;
+    done=!g.done; g.done=done; g.updated=Date.now(); saveGoals();
+  }
+  if(done) playCompletionSound();
+  render();
+  const again=document.querySelector(`#kidHome .kh-todo[data-id="${CSS.escape(id)}"]`); if(again) again.focus({preventScroll:true});
+}
+function renderKidHome(){
+  const p=kidViewer(), el=document.getElementById("kidHome");
+  document.body.classList.toggle("kid-view", !!p);
+  document.body.classList.toggle("kid-more", !!p&&kidMoreOpen);
+  el.hidden=!p;
+  if(!p){ el.innerHTML=""; return; }
+  el.style.setProperty("--who",p.color);
+  const hasAccount=fundsAccounts().some(x=>x.id===p.id);
+  const bal=fundsBalance(p.id), pend=fundsPendingTotal(p.id);
+  const h=new Date().getHours(), hi=h<12?"Good morning":h<17?"Hey":"Good evening";
+  const todos=kidTodos(), left=todos.filter(t=>!t.done).length;
+  const jobs=fundsSettings.jobs.filter(j=>j.active).length;
+  const score=homeGameScore(p.id,homeGameCurrentRound());
+  const next=activeDatesSorted().filter(datePersonVisible).slice(0,3);
+  el.innerHTML=`
+    <div class="kh-hero">${hgAvatar(p,"kh-avatar")}
+      <div><h2 class="kh-hi">${hi}, ${esc(p.name)}!</h2>
+        <p class="kh-sub">${left?`${left} thing${left===1?"":"s"} to do today`:"You're all clear today 🎉"}</p>
+        <button type="button" class="kh-switch">Not ${esc(p.name)}? Switch</button></div></div>
+    ${hasAccount?`<button type="button" class="kh-money">
+      <span class="kh-money-top"><span><span class="kh-label">My money</span><span class="kh-amt">${money(bal)}</span></span>
+        ${pend>0?`<span class="kh-pill">⏳ ${money(pend)} on the way</span>`:""}</span>${kidGoalHtml(p,bal)}</button>`:""}
+    <div class="kh-go">
+      ${hasAccount?`<button type="button" data-go="funds"><span class="ui-illustration" style="--tile-x:1;--tile-y:2"><img src="${NAV_ICON_BASE}neon-atlas.png" alt=""></span><b>Earn money</b><small>${jobs} job${jobs===1?"":"s"} to pick from</small></button>`:""}
+      <button type="button" data-go="ehah"><span class="ui-illustration" style="--tile-x:2;--tile-y:1"><img src="${NAV_ICON_BASE}neon-atlas.png" alt=""></span><b>Rescue stuff</b><small>${score} point${Math.abs(score)===1?"":"s"} this week</small></button>
+    </div>
+    <div class="kh-card"><h3>Today${todos.length?`<span>${todos.length-left} of ${todos.length} done</span>`:""}</h3>
+      ${todos.length?todos.map(t=>`<button type="button" class="kh-todo" data-kind="${t.kind}" data-id="${esc(t.id)}" aria-pressed="${t.done}">
+        <span class="kh-tick" aria-hidden="true">✓</span><span class="kh-what">${esc(t.text)}</span>${t.when?`<span class="kh-when ${t.late?"late":""}">${esc(t.when)}</span>`:""}</button>`).join("")
+        :`<p class="kh-clear">Nothing on your list. Enjoy it!</p>`}</div>
+    ${next.length?`<div class="kh-card"><h3>Coming up</h3>${next.map(d=>`<div class="kh-next"><b>${esc(d.title||d.name||"Something fun")}</b><span>${esc(dateCountdown(d))}</span></div>`).join("")}</div>`:""}
+    <button type="button" class="kh-more" aria-expanded="${kidMoreOpen}">${kidMoreOpen?"Show less":"More: lists, goals and dates"}</button>`;
+  el.querySelector(".kh-switch").onclick=()=>{ familyChoosing=true; renderPeopleBar(); document.getElementById("familyWelcome").scrollIntoView({block:"center"}); };
+  const m=el.querySelector(".kh-money"); if(m) m.onclick=()=>showPage("bank");
+  el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
+  el.querySelectorAll(".kh-todo").forEach(b=>b.onclick=()=>toggleKidTodo(b.dataset.kind,b.dataset.id));
+  el.querySelector(".kh-more").onclick=()=>{ kidMoreOpen=!kidMoreOpen; render(); const b=document.querySelector("#kidHome .kh-more"); if(b) b.focus({preventScroll:true}); };
+}
+/* Today's answer for one job tile: waiting, paid, or sent back with a reason. Newest wins. */
+function kidJobState(personId, jobId){
+  const waiting=pendingJobToday(personId,jobId); if(waiting) return {state:"sent",entry:waiting};
+  const last=fundsLedger.filter(e=>e.personId===personId&&e.jobId===jobId&&e.date===todayStr()).sort((a,b)=>b.updated-a.updated)[0];
+  if(!last) return {state:""};
+  if(last.declined) return {state:"again",entry:last};
+  return last.status==="approved"&&last.kind==="job" ? {state:"paid",entry:last} : {state:""};
+}
+/* News is only ever about requests THIS device saw waiting. Comparing against history instead would
+   fire one enormous celebration the first time a phone signs in and loads every past job. */
+function kidCheckNews(){
+  const p=kidViewer(); if(!p||remoteApplying||editingActive()) return;
+  const all=loadJSON(K_KID_WATCH), watch=(all&&typeof all==="object"&&!Array.isArray(all))?all:{};
+  const had=Array.isArray(watch[p.id])?watch[p.id]:[];
+  const now=fundsLedger.filter(e=>e.personId===p.id&&e.kind==="job"&&e.status==="pending").map(e=>e.id);
+  const paid=[], back=[];
+  had.forEach(id=>{ const e=fundEntry(id); if(!e||e.personId!==p.id) return; if(e.declined) back.push(e); else if(e.status==="approved"&&e.kind==="job") paid.push(e); });
+  if(JSON.stringify(had)!==JSON.stringify(now)){ watch[p.id]=now; try{ localStorage.setItem(K_KID_WATCH,JSON.stringify(watch)); }catch(e){} }
+  if(paid.length||back.length) openKidNews(p,paid,back);
+}
+function openKidNews(p, paid, back){
+  const total=paid.reduce((s,e)=>s+finiteInt(e.amount,0),0), bal=fundsBalance(p.id);
+  openClModal(modal=>{
+    modal.innerHTML=`<div class="ky" style="--who:${esc(p.color)}">${hgAvatar(p)}
+      ${paid.length?`<h2>Nice work, ${esc(p.name)}!</h2><div class="ky-amt">+${money(total)}</div>
+        <ul class="ky-list">${paid.map(e=>`<li>${esc(e.note)}</li>`).join("")}</ul>
+        <div class="ky-bal">You now have <b id="kyBal">${money(bal)}</b></div>`:`<h2>Almost there!</h2>`}
+      ${back.map(e=>`<div class="ky-back"><b>${esc(e.jobLabel||"A job")} needs another try</b>${e.declineNote?`<p>${esc(parentName())} said: ${esc(e.declineNote)}</p>`:`<p>Check with ${esc(parentName())}, then send it again.</p>`}</div>`).join("")}
+      <button class="btn add" id="kyOk">${paid.length?"Yay!":"Got it"}</button></div>`;
+    modal.querySelector("#kyOk").addEventListener("click",closeClModal);
+    if(!paid.length) return;
+    playCompletionSound();
+    if(hgReduceMotion()) return;
+    const box=modal.querySelector(".ky"), colors=[p.color,"#23B877","#F2C14E","#EC4899"];
+    for(let i=0;i<26;i++){
+      const bit=document.createElement("span"), a=i*Math.PI/13, r=90+((i*37)%70);
+      bit.className="ky-bit"; bit.style.background=colors[i%4];
+      bit.style.setProperty("--dx",Math.round(Math.cos(a)*r)+"px"); bit.style.setProperty("--dy",Math.round(Math.sin(a)*r)+"px");
+      box.appendChild(bit); setTimeout(()=>bit.remove(),1100);
+    }
+    const out=modal.querySelector("#kyBal"), t0=Date.now();
+    const timer=setInterval(()=>{ const k=Math.min(1,(Date.now()-t0)/900); out.textContent=money(Math.round(bal-total*(1-k))); if(k>=1||!out.isConnected) clearInterval(timer); },30);
+  });
+}
+/* The parent's half: a decline carries a short reason, so "no" reads as "not yet". */
+function openDeclineModal(id){
+  const e=fundEntry(id); if(!e||e.status!=="pending") return;
+  const who=fundsPersonName(e);
+  openClModal(modal=>{
+    modal.innerHTML=`<h2>Not yet</h2><div class="cl-modal-sub">${esc(who)} — ${esc(e.note||fundKindLabel(e.kind))}. Nothing is paid, and ${esc(who)} can send it again.</div>
+      <div class="dec-quick">${["Not finished yet","Come find me and we'll look together","Ask me first next time"].map(t=>`<button type="button" class="btn sm" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+      <div class="cl-field full"><label for="decNote">What needs fixing? (optional)</label><input id="decNote" type="text" maxlength="120"></div>
+      <div class="cl-modal-actions"><button class="btn" id="decCancel">Cancel</button><button class="btn add" id="decSend">Send back</button></div>`;
+    modal.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ modal.querySelector("#decNote").value=b.dataset.t; });
+    modal.querySelector("#decCancel").onclick=closeClModal;
+    modal.querySelector("#decSend").onclick=()=>{ const note=modal.querySelector("#decNote").value; closeClModal(); declineFundRequest(id,note); render(); };
+  });
 }
 function renderGoals(){
   renderDayClock();
@@ -6158,17 +6395,17 @@ function renderFundsAccounts(){
       ? `<div class="fn-goal"><div class="fn-goal-top"><b>${esc(cfg.goalLabel||"Saving for")}</b><span>${money(bal)} of ${money(cfg.goalCents)}</span></div>
            <div class="bar"><span style="width:${pct}%"></span></div>
            <div class="fn-goal-note">${short>0?`${money(short)} to go — ${Math.round(pct)}% there`:"Goal reached! 🎉"}</div></div>`
-      : `<div class="fn-goal"><div class="fn-goal-top"><b>No savings goal yet</b></div><div class="fn-goal-note">Set one in Account settings — a target makes the balance mean something.</div></div>`;
+      : `<div class="fn-goal"><div class="fn-goal-top"><b>No savings goal yet</b></div><div class="fn-goal-note">${kidViewer()?`Ask ${esc(parentName())} to add what you're saving for.`:"Set one in Account settings — a target makes the balance mean something."}</div></div>`;
     const allowance=cfg.weeklyAllowanceCents>0?`${money(cfg.weeklyAllowanceCents)} every ${WEEKDAY_NAMES[cfg.allowanceDay]}`:"No allowance set";
     return `<article class="bk-card" style="--who:${p.color}" aria-label="${esc(p.name)}'s account">
       <div class="bk-card-top"><span class="bk-name">${hgAvatar(p)}${esc(p.name)}</span><span class="bk-brand">Family Bank</span></div>
       <div class="bk-label">Available balance</div>
       <div class="fn-balance ${bal<0?"neg":""}">${money(bal)}</div>
       <div class="fn-sub">${esc(allowance)} · ${week>0?`+${money(week)} earned this week`:"nothing earned this week"}</div>
-      ${pend>0?`<div class="fn-pending-flag">⏳ ${money(pend)} in jobs waiting for a parent — <a href="#funds">approve on Chores</a></div>`:""}
+      ${pend>0?`<div class="fn-pending-flag">⏳ ${money(pend)} in jobs waiting for ${kidViewer()?esc(parentName()):`a parent — <a href="#funds">approve on Chores</a>`}</div>`:""}
       <div class="bk-actions">
-        <button class="btn add bk-primary fn-add" data-id="${p.id}">+ Pay in</button>
-        <button class="btn bk-primary fn-spend" data-id="${p.id}">– Purchase</button>
+        <button class="btn add bk-primary parent-only fn-add" data-id="${p.id}">+ Pay in</button>
+        <button class="btn bk-primary parent-only fn-spend" data-id="${p.id}">– Purchase</button>
         <button class="btn sm fn-to-wallet" data-id="${p.id}">→ Clothing wallet</button>
         <button class="btn sm fn-pay" data-id="${p.id}">Pay clothing bill</button>
       </div>
@@ -6198,9 +6435,17 @@ function renderFundsAccounts(){
   el.querySelectorAll(".fn-pay").forEach(b=>b.addEventListener("click",()=>openClothingBillModal(b.dataset.id)));
 }
 function renderFundsRequests(){
-  const queue=fundsPendingRequests(), el=document.getElementById("fnRequestQueue");
+  const kid=kidViewer(), el=document.getElementById("fnRequestQueue");
+  const queue=fundsPendingRequests().filter(e=>!kid||e.personId===kid.id);
+  document.getElementById("fnRequestTitle").textContent=`Waiting for ${kid?parentName():"a parent"}`;
   document.getElementById("fnRequestCount").textContent=queue.length?`${queue.length} waiting`:"";
-  if(!queue.length){ el.innerHTML=`<div class="dates-empty">Nothing waiting. Jobs the kids mark done show up here for approval.</div>`; return; }
+  if(!queue.length){ el.innerHTML=`<div class="dates-empty">${kid?"Nothing waiting right now. Finished a job? Tap it above.":"Nothing waiting. Jobs the kids mark done show up here for approval."}</div>`; return; }
+  if(kid){
+    el.innerHTML=queue.map(e=>`<div class="fn-request"><div class="fr-main"><div class="fr-title">${esc(e.note||fundKindLabel(e.kind))}</div><div class="fr-meta">Sent ${esc(fmtDate(e.date))}</div></div>
+      <span class="fr-amt">${money(e.amount)}</span><button class="kj-undo" data-id="${esc(e.id)}" style="margin:0;align-self:center">Undo</button></div>`).join("");
+    el.querySelectorAll(".kj-undo").forEach(b=>b.onclick=()=>{ withdrawJobRequest(b.dataset.id,kid.id); render(); });
+    return;
+  }
   el.innerHTML=queue.map(e=>`<div class="fn-request" data-id="${e.id}">
       <div class="fr-main"><div class="fr-title">${esc(fundsPersonName(e))} — ${esc(e.note||fundKindLabel(e.kind))}</div>
         <div class="fr-meta">Marked done ${esc(fmtDate(e.date))}</div></div>
@@ -6209,10 +6454,7 @@ function renderFundsRequests(){
       <button class="btn sm fn-decline" data-id="${e.id}">Decline</button>
     </div>`).join("");
   el.querySelectorAll(".fn-approve").forEach(b=>b.addEventListener("click",()=>{ if(approveFundRequest(b.dataset.id)){ playCompletionSound(); render(); } }));
-  el.querySelectorAll(".fn-decline").forEach(b=>b.addEventListener("click",()=>{
-    const e=fundEntry(b.dataset.id); if(!e) return;
-    if(confirm(`Decline “${e.note||fundKindLabel(e.kind)}” for ${fundsPersonName(e)}? Nothing is paid.`)){ declineFundRequest(b.dataset.id); render(); }
-  }));
+  el.querySelectorAll(".fn-decline").forEach(b=>b.addEventListener("click",()=>openDeclineModal(b.dataset.id)));
 }
 function renderFundsJobs(){
   const sel=document.getElementById("fnJobPerson"), prev=sel.value;
@@ -6227,15 +6469,27 @@ function renderFundsJobs(){
   const active=fundsSettings.jobs.filter(j=>j.active), el=document.getElementById("fnJobList");
   document.getElementById("fnJobsHint").textContent=scoped?"Tap one when it's done":"Choose a person on Home";
   if(!active.length){ el.innerHTML=`<div class="dates-empty">No jobs yet. Use “Edit jobs” to add what earns money here.</div>`; return; }
-  el.innerHTML=active.map(j=>`<button class="fn-job ${scoped?"":"disabled"}" data-id="${j.id}" ${scoped?"":"disabled"}>
-      <span class="fj-emoji" aria-hidden="true">${esc(j.emoji)}</span>
-      <span class="fj-name">${esc(j.name)}</span>
-      <span class="fj-amt">${money(j.amountCents)}</span></button>`).join("");
-  el.querySelectorAll(".fn-job").forEach(b=>b.addEventListener("click",()=>{
+  el.innerHTML=active.map(j=>{
+    const st=scoped?kidJobState(scoped,j.id):{state:""};
+    const face=`<span class="fj-emoji" aria-hidden="true">${esc(j.emoji)}</span><span class="fj-name">${esc(j.name)}</span>`;
+    /* A sent job is not a button any more — a second tap must not be able to do anything but undo. */
+    if(st.state==="sent") return `<div class="fn-job is-sent ${st.entry.id===kidJustSentId?"just-sent":""}" data-sent="${esc(st.entry.id)}">${face}
+      <span class="fj-state">✓ Sent to ${esc(parentName())}</span><button type="button" class="kj-undo" data-id="${esc(st.entry.id)}" aria-label="Undo ${esc(j.name)}">Undo</button></div>`;
+    const line=st.state==="paid"?`<span class="fj-state paid">✓ Paid today</span>`
+      :st.state==="again"?`<span class="fj-state again">Try again${st.entry.declineNote?`: ${esc(st.entry.declineNote)}`:""}</span>`:"";
+    return `<button class="fn-job ${scoped?"":"disabled"} ${st.state==="again"?"is-again":""}" data-id="${j.id}" ${scoped?"":"disabled"}>${face}
+      <span class="fj-amt">${money(j.amountCents)}</span>${line}</button>`;
+  }).join("");
+  el.querySelectorAll(".kj-undo").forEach(b=>b.addEventListener("click",()=>{
+    if(Date.now()-kidSentAt<700) return;   // the second half of a double-tap lands here, not on purpose
+    withdrawJobRequest(b.dataset.id,scoped); render();
+  }));
+  el.querySelectorAll("button.fn-job").forEach(b=>b.addEventListener("click",()=>{
     const personId=document.getElementById("fnJobPerson").value;
     const r=requestJobPayout(personId,b.dataset.id);
     if(!r.ok){ alert(r.error); return; }
-    playCompletionSound(); render();
+    kidJustSentId=r.id; kidSentAt=Date.now(); playCompletionSound(); render(); kidJustSentId="";
+    const undo=document.querySelector(`#fnJobList .kj-undo[data-id="${CSS.escape(r.id)}"]`); if(undo) undo.focus({preventScroll:true});
   }));
 }
 function filteredFundsLedger(){
@@ -6261,17 +6515,17 @@ function renderFundsLedger(){
       <td data-label="Date">${esc(fmtDate(e.date))}</td>
       <td data-label="Who">${esc(fundsPersonName(e))}</td>
       <td data-label="What">${esc(e.note||fundKindLabel(e.kind))}</td>
-      <td data-label="Kind"><span class="fn-tag ${e.status==="pending"?"pending":""}">${esc(e.status==="pending"?"Waiting":fundKindLabel(e.kind))}</span></td>
+      <td data-label="Kind"><span class="fn-tag ${e.status==="pending"?"pending":""}">${esc(e.status==="pending"?"Waiting":e.declined?"Not yet":fundKindLabel(e.kind))}</span></td>
       <td data-label="Amount" class="money ${cls}">${e.amount>0?"+":""}${money(e.amount)}</td>
       <td data-label="Balance after" class="money">${after}</td>
-      <td data-label=""><div class="fn-row-actions">${
+      <td data-label="" class="parent-only"><div class="fn-row-actions">${
         e.status==="pending"
           ? `<button class="btn sm fn-row-approve" data-id="${e.id}">Approve</button><button class="btn sm fn-row-decline" data-id="${e.id}">Decline</button>`
           : (e.linkId?`<span class="fn-tag">Linked</span>`:`<button class="btn sm fn-row-undo" data-id="${e.id}">Undo</button>`)
       }</div></td></tr>`;
   }).join("");
   body.querySelectorAll(".fn-row-approve").forEach(b=>b.addEventListener("click",()=>{ if(approveFundRequest(b.dataset.id)){ playCompletionSound(); render(); } }));
-  body.querySelectorAll(".fn-row-decline").forEach(b=>b.addEventListener("click",()=>{ if(confirm("Decline this request? Nothing is paid.")){ declineFundRequest(b.dataset.id); render(); } }));
+  body.querySelectorAll(".fn-row-decline").forEach(b=>b.addEventListener("click",()=>{ openDeclineModal(b.dataset.id); }));
   body.querySelectorAll(".fn-row-undo").forEach(b=>b.addEventListener("click",()=>{
     const e=fundEntry(b.dataset.id); if(!e) return;
     if(!confirm(`Remove “${e.note||fundKindLabel(e.kind)}” (${money(e.amount)}) from ${fundsPersonName(e)}'s history?`)) return;
@@ -6580,6 +6834,7 @@ function renderBankPage(){
 
 /* ---------------- Money modals ---------------- */
 function openFundEntryModal(seed){
+  if(kidViewer()) return;   // recording money is a parent's job; see .parent-only
   const s=seed||{}, participants=moneyParticipants();
   if(!participants.length){ alert("Add a family member first."); return; }
   const personId=s.personId||scopeTo(participants)||participants[0].id, kind=FUND_KINDS[s.kind]&&!FUND_KIND_CLOTHING.has(s.kind)&&!FUND_KIND_TRANSFER.has(s.kind)?s.kind:"deposit";
@@ -6718,6 +6973,9 @@ function openSendMoneyModal(seed){
       <div class="cl-modal-actions"><button class="btn" id="smCancel">Cancel</button><button class="btn add" id="smSave">Send it</button></div>`;
     const fromSel=modal.querySelector("#smFrom"), toSel=modal.querySelector("#smTo"), amtInput=modal.querySelector("#smAmount");
     const summary=modal.querySelector("#smSummary"), err=modal.querySelector("#smError");
+    /* A child sends their OWN money: the From list is only them, with no "starting balance" link. */
+    const kid=kidViewer();
+    if(kid){ [...fromSel.options].forEach(o=>{ if(o.value!==kid.id) o.remove(); }); fromSel.value=kid.id; modal.querySelector("#smFundFrom").classList.add("parent-only"); }
     const paint=()=>{
       err.classList.add("hidden");
       const from=getPerson(fromSel.value), to=getPerson(toSel.value);
